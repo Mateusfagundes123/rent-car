@@ -34,6 +34,11 @@ public class CarroService {
         return carroRepository.findAll();
     }
 
+    public CarroModel listacar(String placa){
+        CarroModel carro = buscarPorPlaca(placa);
+        return carro;
+    }
+
     public void deletar(String placa){
         CarroModel carro = buscarPorPlaca(placa);
         carroRepository.delete(carro);

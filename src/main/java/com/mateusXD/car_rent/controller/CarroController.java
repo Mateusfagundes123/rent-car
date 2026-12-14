@@ -47,8 +47,8 @@ public class CarroController {
         return carroService.atualizar(placa, carro);
     }
 
-    @GetMapping("{placa}")
-    public CarroModel listacar(@PathVariable("placa") String placa){
+    @GetMapping("/{placa}")
+    public void listacar(@PathVariable("placa") String placa){
         carroService.listacar(placa); 
     }
 }
