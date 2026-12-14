@@ -50,6 +50,7 @@ public class CarroService {
 
         carroExistente.setCor(dadosRecebidos.getCor());
         carroExistente.setModelo(dadosRecebidos.getModelo());
+        carroExistente.setPlaca(dadosRecebidos.getPlaca());
 
         return carroRepository.save(carroExistente);
     }

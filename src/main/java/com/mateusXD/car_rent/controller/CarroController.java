@@ -43,13 +43,13 @@ public class CarroController {
     }
 
     @PutMapping("/{placa}")
-    public CarroModel atualizarCarro(@PathVariable("id") String placa, @RequestBody CarroModel carro){
+    public CarroModel atualizarCarro(@PathVariable("placa") String placa, @RequestBody CarroModel carro){
         return carroService.atualizar(placa, carro);
     }
 
     @GetMapping("/{placa}")
-    public void listacar(@PathVariable("placa") String placa){
-        carroService.listacar(placa); 
+    public CarroModel listacar(@PathVariable("placa") String placa){
+        return carroService.listacar(placa);
     }
 }
 
