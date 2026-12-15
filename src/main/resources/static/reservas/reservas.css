@@ -1,0 +1,134 @@
+.workspace {
+    grid-template-columns: minmax(0, 1fr) 350px;
+}
+
+.inventory-panel {
+    padding-right: 20px;
+    padding-left: 20px;
+}
+
+.reservation-id {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #526158;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.reservation-mark {
+    width: 29px;
+    height: 29px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid #e4eee7;
+    border-radius: 8px;
+    color: #3b805e;
+    background: #f0f7f2;
+    font-size: 10px;
+}
+
+.reservation-person,
+.reservation-vehicle {
+    display: grid;
+    gap: 3px;
+    min-width: 105px;
+}
+
+.reservation-person strong,
+.reservation-vehicle strong {
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.reservation-person span,
+.reservation-vehicle span {
+    color: #87918b;
+    font-size: 10px;
+}
+
+.reservation-period {
+    display: grid;
+    gap: 4px;
+    min-width: 128px;
+    color: #526158;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.reservation-period span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.period-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6cae83;
+}
+
+.period-dot.end {
+    background: #bd9a57;
+}
+
+.date-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.date-fields .field-label {
+    margin-top: 16px;
+}
+
+.date-fields .text-input {
+    padding-right: 7px;
+    padding-left: 8px;
+    font-size: 11px;
+}
+
+.form-panel select.text-input {
+    color: var(--ink);
+    appearance: auto;
+}
+
+.form-panel select:invalid {
+    color: #a3aca6;
+}
+
+@media (max-width: 900px) {
+    .workspace {
+        grid-template-columns: minmax(0, 1fr) 315px;
+    }
+
+    .inventory-panel {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+}
+
+@media (max-width: 700px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .inventory-panel {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .reservation-person,
+    .reservation-vehicle {
+        min-width: 90px;
+    }
+
+    .reservation-period {
+        min-width: 112px;
+    }
+}

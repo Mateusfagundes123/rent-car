@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172b24">
+    <title>Gestão de reservas | RentCar</title>
+    <link rel="stylesheet" th:href="@{/carros/carros.css}">
+    <link rel="stylesheet" th:href="@{/reservas/reservas.css}">
+    <script th:src="@{/js/reservas.js}" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/Reserva/controle" aria-label="RentCar - gestão de reservas">
+            <span class="brand-mark" aria-hidden="true">R</span>
+            <span>rent<span class="brand-light">car</span></span>
+        </a>
+        <div class="topbar-context">
+            <span class="context-dot" aria-hidden="true"></span>
+            Painel de reservas
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <div class="breadcrumb"><span>Operação</span><span aria-hidden="true">/</span><strong>Reservas</strong></div>
+
+        <section class="page-heading" aria-labelledby="page-title">
+            <div>
+                <p class="eyebrow">LOCAÇÕES</p>
+                <h1 id="page-title">Reservas</h1>
+                <p class="page-description">Agende e acompanhe as reservas de carros por cliente e período.</p>
+            </div>
+            <div class="fleet-summary">
+                <span class="summary-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M7.5 3.5v3m9-3v3M4.5 9h15M6 5h12a1.5 1.5 0 0 1 1.5 1.5v12A1.5 1.5 0 0 1 18 20H6a1.5 1.5 0 0 1-1.5-1.5v-12A1.5 1.5 0 0 1 6 5Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="m8 14 2.2 2.2 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="summary-copy">
+                    <span class="summary-label">Reservas cadastradas</span>
+                    <strong id="reservation-count">—</strong>
+                </span>
+            </div>
+        </section>
+
+        <div class="workspace">
+            <section class="panel inventory-panel" aria-labelledby="inventory-title">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">AGENDA</p>
+                        <h2 id="inventory-title">Todas as reservas</h2>
+                    </div>
+                    <button class="button button-quiet" id="refresh-button" type="button">
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <path d="M16.2 8A6.5 6.5 0 0 0 4.7 5.4L3.5 7m0 0V3.8M3.5 7h3.2M3.8 12A6.5 6.5 0 0 0 15.3 14.6l1.2-1.6m0 0v3.2m0-3.2h-3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Atualizar
+                    </button>
+                </div>
+
+                <label class="search-box" for="reservation-search">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="m13.2 13.2 3.3 3.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <input id="reservation-search" type="search" placeholder="Buscar por cliente, CPF, carro ou placa" autocomplete="off">
+                    <kbd>/</kbd>
+                </label>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Reserva</th>
+                                <th scope="col">Cliente</th>
+                                <th scope="col">Veículo</th>
+                                <th scope="col">Período</th>
+                                <th scope="col"><span class="sr-only">Ações</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="reservation-list">
+                            <tr><td class="table-message" colspan="5">Carregando reservas...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="panel-footer">
+                    <span id="results-label">Carregando lista</span>
+                    <span class="api-indicator"><span class="context-dot" aria-hidden="true"></span> API de reservas</span>
+                </div>
+            </section>
+
+            <aside class="panel form-panel" aria-labelledby="form-title">
+                <div class="form-heading">
+                    <span class="form-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <p class="eyebrow" id="form-eyebrow">NOVO AGENDAMENTO</p>
+                        <h2 id="form-title">Criar reserva</h2>
+                    </div>
+                </div>
+                <p class="form-description" id="form-description">Associe um cliente a um carro e informe o período da locação.</p>
+
+                <form id="reservation-form">
+                    <label class="field-label" for="reservation-client">Cliente</label>
+                    <select class="text-input" id="reservation-client" name="cpf" required>
+                        <option value="">Carregando clientes...</option>
+                    </select>
+
+                    <label class="field-label" for="reservation-car">Carro</label>
+                    <select class="text-input" id="reservation-car" name="placa" required>
+                        <option value="">Carregando carros...</option>
+                    </select>
+
+                    <div class="date-fields">
+                        <div>
+                            <label class="field-label" for="start-date">Retirada</label>
+                            <input class="text-input" id="start-date" name="inicioLocacao" type="date" required>
+                        </div>
+                        <div>
+                            <label class="field-label" for="end-date">Devolução</label>
+                            <input class="text-input" id="end-date" name="fimLocacao" type="date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="button button-primary" id="submit-button" type="submit">
+                            <span id="submit-label">Criar reserva</span>
+                            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <button class="button button-quiet cancel-button" id="cancel-edit" type="button" hidden>Cancelar</button>
+                    </div>
+                </form>
+
+                <div class="notice" id="form-message" role="status" aria-live="polite" hidden></div>
+                <div class="form-hint">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <circle cx="10" cy="10" r="7.25" stroke="currentColor" stroke-width="1.4"/>
+                        <path d="M10 9v4m0-6h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                    O período deve ter data de devolução posterior à retirada.
+                </div>
+            </aside>
+        </div>
+    </main>
+</body>
+</html>
