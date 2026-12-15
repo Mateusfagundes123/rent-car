@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172b24">
+    <title>Painel administrativo | RentCar</title>
+    <link rel="stylesheet" th:href="@{/carros/carros.css}">
+    <link rel="stylesheet" th:href="@{/index.css}">
+    <script th:src="@{/index.js}" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="RentCar - painel administrativo">
+            <span class="brand-mark" aria-hidden="true">R</span>
+            <span>rent<span class="brand-light">car</span></span>
+        </a>
+        <div class="topbar-context">
+            <span class="context-dot" aria-hidden="true"></span>
+            Administração
+        </div>
+    </header>
+
+    <main class="page-shell dashboard-shell">
+        <div class="breadcrumb"><span>RentCar</span><span aria-hidden="true">/</span><strong>Painel administrativo</strong></div>
+
+        <section class="dashboard-heading" aria-labelledby="page-title">
+            <div class="heading-copy">
+                <p class="eyebrow">CENTRAL DE OPERAÇÕES</p>
+                <h1 id="page-title">Painel administrativo</h1>
+                <p class="page-description">Acesse e gerencie as principais áreas da sua locadora.</p>
+            </div>
+            <div class="admin-chip">
+                <span class="admin-avatar" aria-hidden="true">A</span>
+                <span>
+                    <strong>Área administrativa</strong>
+                    <small>Visão geral do sistema</small>
+                </span>
+            </div>
+        </section>
+
+        <section class="modules-section" aria-labelledby="modules-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">GERENCIAMENTO</p>
+                    <h2 id="modules-title">Escolha uma área</h2>
+                </div>
+                <span class="section-note">3 módulos disponíveis</span>
+            </div>
+
+            <div class="module-grid">
+                <a class="module-card vehicles-card" href="/carro/controle" aria-label="Abrir gestão de veículos">
+                    <div class="module-card-top">
+                        <span class="module-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M3 13.5 5.2 7.7A2.5 2.5 0 0 1 7.55 6h8.9a2.5 2.5 0 0 1 2.35 1.7L21 13.5v5h-2v-2H5v2H3v-5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                                <path d="M4 13h16M7 16h.01M17 16h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <span class="module-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="module-copy">
+                        <p class="eyebrow">FROTA</p>
+                        <h3>Veículos</h3>
+                        <p>Cadastre carros, atualize informações e mantenha sua frota organizada.</p>
+                    </div>
+                    <div class="module-card-footer">
+                        <span class="module-count" data-count-url="/carro" aria-live="polite">—</span>
+                        <span class="module-count-label">veículos cadastrados</span>
+                    </div>
+                </a>
+
+                <a class="module-card clients-card" href="/cliente/controle" aria-label="Abrir gestão de clientes">
+                    <div class="module-card-top">
+                        <span class="module-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M16 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H7.4A3.4 3.4 0 0 0 4 18.4V20m12-13.7a3.2 3.2 0 0 1 0 6.2M20 20v-1.6a3.4 3.4 0 0 0-2.5-3.3M10 11.5a3.7 3.7 0 1 0 0-7.4 3.7 3.7 0 0 0 0 7.4Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="module-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="module-copy">
+                        <p class="eyebrow">RELACIONAMENTO</p>
+                        <h3>Clientes</h3>
+                        <p>Consulte cadastros e mantenha os dados dos clientes atualizados.</p>
+                    </div>
+                    <div class="module-card-footer">
+                        <span class="module-count" data-count-url="/cliente" aria-live="polite">—</span>
+                        <span class="module-count-label">clientes cadastrados</span>
+                    </div>
+                </a>
+
+                <a class="module-card reservations-card" href="/Reserva/controle" aria-label="Abrir gestão de reservas">
+                    <div class="module-card-top">
+                        <span class="module-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M7.5 3.5v3m9-3v3M4.5 9h15M6 5h12a1.5 1.5 0 0 1 1.5 1.5v12A1.5 1.5 0 0 1 18 20H6a1.5 1.5 0 0 1-1.5-1.5v-12A1.5 1.5 0 0 1 6 5Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="m8 14 2.2 2.2 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="module-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="module-copy">
+                        <p class="eyebrow">LOCAÇÕES</p>
+                        <h3>Reservas</h3>
+                        <p>Agende períodos de locação associando um cliente a um veículo.</p>
+                    </div>
+                    <div class="module-card-footer">
+                        <span class="module-count" data-count-url="/Reserva" aria-live="polite">—</span>
+                        <span class="module-count-label">reservas cadastradas</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            <span class="footer-brand"><span class="context-dot" aria-hidden="true"></span> RentCar · Sistema de locação</span>
+            <span>Acesse um módulo para começar.</span>
+        </footer>
+    </main>
+</body>
+</html>
