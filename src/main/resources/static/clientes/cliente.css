@@ -1,0 +1,100 @@
+.workspace {
+    grid-template-columns: minmax(0, 1fr) 350px;
+}
+
+.inventory-panel {
+    padding-right: 20px;
+    padding-left: 20px;
+}
+
+.client-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 620;
+}
+
+.client-avatar {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    flex: none;
+    place-items: center;
+    border: 1px solid #e4eee7;
+    border-radius: 50%;
+    color: #3b805e;
+    background: #f0f7f2;
+    font-size: 11px;
+    font-weight: 750;
+    text-transform: uppercase;
+}
+
+.cpf-badge {
+    display: inline-block;
+    padding: 5px 7px;
+    border: 1px solid #e8ece9;
+    border-radius: 5px;
+    color: #46534b;
+    background: #fafbfa;
+    font-size: 10px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.email-cell {
+    max-width: 190px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.age-cell {
+    white-space: nowrap;
+}
+
+.cpf-input {
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+    .workspace {
+        grid-template-columns: minmax(0, 1fr) 310px;
+    }
+
+    .email-cell {
+        max-width: 140px;
+    }
+}
+
+@media (max-width: 700px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .inventory-panel {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    #client-list td {
+        font-size: 11px;
+    }
+
+    .client-cell {
+        gap: 6px;
+        font-size: 11px;
+    }
+
+    .client-avatar {
+        width: 29px;
+        height: 29px;
+    }
+
+    .email-cell {
+        max-width: 105px;
+    }
+}
